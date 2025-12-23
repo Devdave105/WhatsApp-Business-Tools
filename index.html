@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>WhatsApp Business Tools</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">WhatsApp Business Tools</div>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <span class="material-icons">menu</span>
+            </button>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tools">Tools</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#guide">Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Professional Tools for WhatsApp Business</h1>
+                <p>Generate links, QR codes, quick replies and more — directly in your browser.</p>
+                <a href="#tools" class="btn btn-primary">Explore Tools</a>
+            </div>
+        </section>
+
+        <section id="tools" class="section">
+            <div class="container">
+                <h2>Core Tools</h2>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <span class="material-icons tool-icon">link</span>
+                        <h3>Chat Link Generator</h3>
+                        <p>Create direct WhatsApp chat links with optional message</p>
+                        <a href="#link-generator" class="tool-link">Open →</a>
+                    </div>
+                    <div class="tool-card">
+                        <span class="material-icons tool-icon">message</span>
+                        <h3>Quick Reply Templates</h3>
+                        <p>Professional templates ready to copy or customize</p>
+                        <a href="#templates" class="tool-link">Open →</a>
+                    </div>
+                    <div class="tool-card">
+                        <span class="material-icons tool-icon">qr_code_2</span>
+                        <h3>WhatsApp QR Code</h3>
+                        <p>Generate scannable QR for your business number</p>
+                        <a href="#qr-generator" class="tool-link">Open →</a>
+                    </div>
+                    <div class="tool-card">
+                        <span class="material-icons tool-icon">schedule</span>
+                        <h3>Business Hours Message</h3>
+                        <p>Automatic reply when you're closed</p>
+                        <a href="#hours-tool" class="tool-link">Open →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool 1: Link Generator -->
+        <section id="link-generator" class="tool-section">
+            <div class="container">
+                <h2>Chat Link Generator</h2>
+                <div class="form-group">
+                    <label for="phone">Phone Number (with country code)</label>
+                    <input type="tel" id="phone" placeholder="2348012345678" maxlength="14"/>
+                </div>
+                <div class="form-group">
+                    <label for="message">Pre-filled Message (optional)</label>
+                    <textarea id="message" rows="3" placeholder="Hello! I'd like to place an order..."></textarea>
+                </div>
+                <button id="generate-link-btn" class="btn btn-primary">Generate Link</button>
+                <div class="result-box" id="link-result">Your link will appear here</div>
+                <button id="copy-link-btn" class="btn btn-secondary" disabled>Copy Link</button>
+            </div>
+        </section>
+
+        <!-- Tool 2: Templates -->
+        <section id="templates" class="tool-section">
+            <div class="container">
+                <h2>Quick Reply Templates</h2>
+                <div class="templates-grid">
+                    <div class="template-item">
+                        <h4>Welcome Message</h4>
+                        <textarea class="template-text" data-key="welcome">Thank you for contacting us! How can we assist you today?</textarea>
+                        <button class="btn btn-small copy-template">Copy</button>
+                    </div>
+                    <div class="template-item">
+                        <h4>Order Confirmation</h4>
+                        <textarea class="template-text" data-key="order">Your order has been received. Thank you for shopping with us!</textarea>
+                        <button class="btn btn-small copy-template">Copy</button>
+                    </div>
+                    <div class="template-item">
+                        <h4>After Hours</h4>
+                        <textarea class="template-text" data-key="afterhours">We're currently offline. We'll respond during business hours.</textarea>
+                        <button class="btn btn-small copy-template">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool 3: QR Code -->
+        <section id="qr-generator" class="tool-section">
+            <div class="container">
+                <h2>WhatsApp QR Code Generator</h2>
+                <div class="form-group">
+                    <label for="qr-phone">Your Phone Number</label>
+                    <input type="tel" id="qr-phone" placeholder="2348012345678"/>
+                </div>
+                <button id="generate-qr-btn" class="btn btn-primary">Generate QR Code</button>
+                <div class="qr-result">
+                    <canvas id="qr-canvas"></canvas>
+                    <button id="download-qr-btn" class="btn btn-secondary" disabled>Download</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool 4: Business Hours -->
+        <section id="hours-tool" class="tool-section">
+            <div class="container">
+                <h2>Business Hours Auto-Reply</h2>
+                <div class="form-group">
+                    <label>Business Hours</label>
+                    <div class="hours-row">
+                        <select id="open-hour">
+                            <option value="8">8:00 AM</option>
+                            <option value="9" selected>9:00 AM</option>
+                            <option value="10">10:00 AM</option>
+                        </select>
+                        <span>–</span>
+                        <select id="close-hour">
+                            <option value="17" selected>5:00 PM</option>
+                            <option value="18">6:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="generate-hours-btn" class="btn btn-primary">Generate Message</button>
+                <div class="result-box" id="hours-result">Your message will appear here</div>
+                <button id="copy-hours-btn" class="btn btn-secondary" disabled>Copy</button>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Want More Advanced Features?</h2>
+                <a href="https://paystack.com" target="_blank" class="btn btn-primary">Unlock Premium</a>
+            </div>
+        </section>
+        <!-- New Section: Country Code & Formatter -->
+<section id="country-formatter" class="tool-section">
+    <div class="container">
+        <h2>Phone Formatter + Country Code</h2>
+        <div class="form-group">
+            <label>Country Code</label>
+            <select id="country-code">
+                <option value="234">Nigeria (+234)</option>
+                <option value="1">USA/Canada (+1)</option>
+                <option value="44">UK (+44)</option>
+                <option value="91">India (+91)</option>
+                <option value="971">UAE (+971)</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="format-phone" placeholder="8012345678" maxlength="15"/>
+        </div>
+        <button id="format-phone-btn" class="btn btn-primary">Format for WhatsApp</button>
+        <div class="result-box" id="format-result">
+            <span class="placeholder-text">Formatted number will appear here</span>
+        </div>
+        <button id="copy-format-btn" class="btn btn-secondary" disabled>Copy</button>
+    </div>
+</section>
+
+<!-- New Section: Text Formatter with WhatsApp Preview -->
+<section id="text-formatter" class="tool-section">
+    <div class="container">
+        <h2>Text Formatter (WhatsApp Style)</h2>
+        <div class="form-group">
+            <label>Your Message</label>
+            <textarea id="format-text" rows="4" placeholder="Type your message here... Use *bold*, _italic_, ~strikethrough~, ```monospace```"></textarea>
+        </div>
+        <div class="preview-box">
+            <div class="chat-bubble" id="preview-bubble">
+                <span class="preview-text">Your formatted message will appear here</span>
+            </div>
+        </div>
+        <button id="copy-formatted-btn" class="btn btn-secondary">Copy Formatted Text</button>
+    </div>
+</section>
+
+<!-- New Section: Saved Items (History) -->
+<section id="history" class="tool-section">
+    <div class="container">
+        <h2>Saved Items</h2>
+        <p class="history-info">Recently generated links and messages (saved in browser)</p>
+        <div id="history-list" class="history-list">
+            <span class="placeholder-text">No saved items yet</span>
+        </div>
+        <button id="clear-history-btn" class="btn btn-secondary">Clear History</button>
+    </div>
+</section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Developed by David Akpan</p>
+        </div>
+    </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
